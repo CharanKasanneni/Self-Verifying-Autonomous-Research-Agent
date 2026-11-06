@@ -1,0 +1,543 @@
+/* Ask page. The rules are in DESIGN.md: a hero title on the field, then the form and the answer on
+   white sheets. The live steps are in the form sheet after Ask. */
+
+/* One column: the title, the form sheet (with the steps under the depth choice), then the answer.
+   The page keeps the base layout, so its left edge matches the top bar. The children are limited in width. */
+.page.ask > * {
+  max-width: 64rem;
+}
+
+.ask__out {
+  margin-top: var(--space-6);
+}
+
+/* The hero title: the largest type in the app. */
+.ask .page-head h1 {
+  font-size: var(--display);
+  max-width: 12ch;
+}
+
+.ask .page-head .lead {
+  max-width: 52ch;
+}
+
+/* A status line on the field (for example after Stop) sits in a glass chip. */
+.ask__out > .quiet {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--on-field);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+}
+
+.ask__out:empty {
+  display: none;
+}
+
+.ask__out > * + * {
+  margin-top: var(--space-5);
+}
+
+/* ---------- Steps under the depth choice ---------- */
+/* A thin rule with a short pink segment, then the live list of steps. It shows only after Ask. */
+
+.ask-steps {
+  position: relative;
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.ask-steps::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 4.5rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--pink);
+}
+
+/* ---------- Thinking word ---------- */
+/* One changing word in the pending sheet while the agent works. A pink light moves across it. */
+
+.thinking {
+  margin-top: var(--space-3);
+  font-size: var(--step-2);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.thinking__word {
+  display: inline-block;
+  color: var(--ink);
+  background: linear-gradient(90deg, var(--ink) 0 35%, var(--pink-ink) 50%, var(--ink) 65% 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    word-in 320ms var(--ease-out) both,
+    shimmer 2s linear infinite;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking__word {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* ---------- Form ---------- */
+
+/* The form is a white sheet. */
+.ask-form {
+  margin-top: var(--space-6);
+  padding: var(--space-5) var(--space-4);
+  background: var(--sheet);
+  color: var(--ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-sheet);
+}
+
+@media (min-width: 560px) {
+  .ask-form {
+    padding: var(--space-5) var(--space-6) var(--space-5);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .ask-form {
+    border: 1px solid var(--rule);
+  }
+}
+
+.ask-form > .banner {
+  margin-bottom: var(--space-4);
+}
+
+.ask-form__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* The question box reads like the title of a paper that is not written yet. */
+.ask-form__question {
+  display: block;
+  width: 100%;
+  min-height: 6.5rem;
+  padding: var(--space-3) var(--space-4);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-bottom: 2px solid var(--ink-3);
+  border-radius: var(--radius-m) var(--radius-m) var(--radius-s) var(--radius-s);
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  font-variation-settings: "opsz" 28;
+  line-height: 1.35;
+  resize: vertical;
+}
+
+.ask-form__question:hover:not(:disabled) {
+  border-bottom-color: var(--ink-2);
+}
+
+.ask-form__question:focus-visible {
+  border-bottom-color: var(--accent);
+}
+
+.ask-form__question::placeholder {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.ask-form__question:disabled {
+  cursor: not-allowed;
+  background: var(--neutral-bg);
+}
+
+.ask-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.ask-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ask-form__count {
+  color: var(--ink-3);
+  font-size: var(--step--1);
+}
+
+.ask-form__count.is-over {
+  color: var(--contradicted);
+  font-weight: 600;
+}
+
+.ask-form__hint {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+/* Depth: a segmented choice. The chosen option has a heavier word and an accent rule under it. */
+.depth {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.depth__legend {
+  float: left;
+  padding: 0;
+  margin-right: var(--space-3);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.depth__options {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+}
+
+.depth__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.depth__option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* The chosen depth: a white pill with a ring, and a heavier word. */
+.depth__option:has(input:checked) {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--accent), 0 1px 3px rgb(14 42 59 / 0.15);
+}
+
+.depth__option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.depth:disabled .depth__option {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ---------- Answer sheet ---------- */
+
+.answer__head > * + * {
+  margin-top: var(--space-3);
+}
+
+.answer__title {
+  font-family: var(--font-serif);
+  font-size: var(--step-3);
+  font-weight: 500;
+  font-variation-settings: "opsz" 60;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  max-width: 30ch;
+}
+
+@media (min-width: 960px) {
+  .answer__title {
+    font-size: var(--step-4);
+  }
+}
+
+.answer__title--pending {
+  color: var(--ink-2);
+  margin-bottom: var(--space-2);
+}
+
+.sheet.sheet--pending {
+  border-style: dashed;
+  border-color: var(--rule);
+}
+
+.answer > .banner {
+  margin-top: var(--space-5);
+}
+
+.answer__section {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.answer__section > h3 {
+  margin-bottom: var(--space-3);
+}
+
+/* The answer is the abstract: serif body text with footnote numbers. */
+.answer__abstract {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: var(--leading-serif);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.answer__foot {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- Claim table ---------- */
+
+.claim-table__n {
+  width: 2rem;
+  color: var(--ink-3);
+}
+
+.claim-table__text {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  min-width: 16rem;
+}
+
+.claim-table__label {
+  white-space: nowrap;
+}
+
+.claim-table__src {
+  white-space: nowrap;
+}
+
+.claim-table__nums {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+
+.claim-table tr.is-open > td {
+  border-bottom-color: transparent;
+}
+
+.claim-table__detail > td {
+  padding-top: 0;
+  animation: row-open var(--dur-expand) var(--ease-out) both;
+}
+
+.claim-table__sources {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  list-style: none;
+  background: var(--paper);
+  border-radius: var(--radius-s);
+  font-size: var(--step-0);
+}
+
+.claim-table__sources li + li {
+  margin-top: var(--space-2);
+}
+
+@keyframes row-open {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phone: each claim is a block. The table does not scroll. */
+@media (max-width: 599px) {
+  .claim-table,
+  .claim-table tbody,
+  .claim-table tr,
+  .claim-table td {
+    display: block;
+  }
+
+  .claim-table thead {
+    display: none;
+  }
+
+  .claim-table tr {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .claim-table tr.is-open {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .claim-table td,
+  .claim-table th {
+    border: 0;
+    padding: 0;
+  }
+
+  .claim-table__n {
+    display: none !important;
+  }
+
+  .claim-table__text {
+    min-width: 0;
+  }
+
+  .claim-table__label,
+  .claim-table__src {
+    display: inline-flex !important;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    margin-right: var(--space-4);
+  }
+
+  .claim-table__nums {
+    display: inline;
+  }
+
+  .claim-table__detail > td:first-child {
+    display: none;
+  }
+}
+
+/* ---------- Contradictions ---------- */
+
+.contra-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contra + .contra {
+  margin-top: var(--space-5);
+}
+
+.contra__desc {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: var(--leading-serif);
+}
+
+.contra__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 560px) {
+  .contra__pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.contra__side {
+  padding: var(--space-3);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--contradicted);
+  border-radius: var(--radius-s);
+}
+
+.contra__label {
+  margin-bottom: var(--space-1);
+  color: var(--contradicted);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+/* ---------- Passage text ---------- */
+/* A quoted passage under a source: serif, its own line breaks, a 2 px rule at the left. */
+
+.passage {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1) 0 var(--space-1) var(--space-3);
+  border-left: 2px solid var(--rule);
+}
+
+.passage__text {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.passage__note,
+.passage--none {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+.passage--none {
+  margin-top: var(--space-2);
+}
+
+.claim-table__sources li + li {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.contra__side .passage {
+  margin-top: var(--space-3);
+}

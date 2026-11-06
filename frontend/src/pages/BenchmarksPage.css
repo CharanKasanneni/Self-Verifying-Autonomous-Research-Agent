@@ -1,0 +1,577 @@
+/* Benchmarks pages: the run list and the run page. The rules are in DESIGN.md section 12. */
+
+/* ---------- Run list ---------- */
+
+.bench__runs {
+  margin-top: var(--space-7);
+  max-width: 60rem;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--sheet);
+  color: var(--ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-sheet);
+}
+
+@media (min-width: 560px) {
+  .bench__runs {
+    padding: var(--space-4) var(--space-6) var(--space-5);
+  }
+}
+
+.run-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.run-row:last-child {
+  border-bottom: 0;
+}
+
+.run-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.run-row__main {
+  min-width: 0;
+  flex: 1 1 20rem;
+}
+
+.run-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+
+.run-row__link {
+  font-size: var(--step-2);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: var(--leading-tight);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.run-row__link:hover {
+  color: var(--pink-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.run-row__facts {
+  margin-top: var(--space-2);
+  color: var(--ink);
+}
+
+.run-row__models {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+.run-row__date {
+  color: var(--ink-3);
+  font-size: var(--step--1);
+}
+
+.empty {
+  max-width: var(--measure);
+  padding: var(--space-4) 0;
+}
+
+.empty > * + * {
+  margin-top: var(--space-2);
+}
+
+.empty__title {
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+}
+
+.empty__cmd {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-s);
+  font-size: var(--step--1);
+  line-height: 1.7;
+}
+
+.empty__cmd code {
+  padding: 0;
+  background: none;
+}
+
+/* ---------- Run page ---------- */
+
+.run__back {
+  margin-bottom: var(--space-3);
+  font-size: var(--step--1);
+}
+
+.run__split {
+  margin-top: var(--space-3);
+}
+
+.run-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+
+.run-meta dt {
+  color: var(--ink-2);
+}
+
+.run-meta dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--step-0);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.run__toc {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .run__head {
+    grid-row: 1;
+  }
+
+  .run__rail {
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: var(--space-5);
+    margin-top: var(--space-2);
+  }
+
+  .run__body {
+    grid-row: 2;
+  }
+
+  .run-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Margin notes: a short list of the parts of the page. */
+  .run__toc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--rule);
+  }
+
+  .run__toc a {
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: var(--step-0);
+  }
+
+  .run__toc a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+}
+
+/* The run page has wide tables, so its reading column can be wider than the measure. */
+@media (min-width: 960px) {
+  .run.page-grid:has(> .rail) {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+  }
+
+  /* Without the rail (loading or error), the head and the body use the full width. */
+  .run.page-grid:not(:has(> .rail)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .run.page-grid:not(:has(> .rail)) > .main {
+    grid-column: 1;
+  }
+}
+
+/* All run data is on one white sheet. */
+.run__body {
+  min-width: 0;
+  padding: var(--space-5) var(--space-4);
+  background: var(--sheet);
+  color: var(--ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-sheet);
+}
+
+@media (min-width: 560px) {
+  .run__body {
+    padding: var(--space-6);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .run__body,
+  .bench__runs {
+    border: 1px solid var(--rule);
+  }
+}
+
+.run__section {
+  scroll-margin-top: var(--space-5);
+}
+
+.run__section + .run__section {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.run__section > h2 {
+  margin-bottom: var(--space-2);
+}
+
+.run__note {
+  max-width: var(--measure);
+  margin-bottom: var(--space-5);
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: var(--leading-serif);
+}
+
+.run__charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6) var(--space-7);
+}
+
+@media (min-width: 1200px) {
+  .run__charts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* ---------- CI chart ---------- */
+
+.ci-chart {
+  margin: 0;
+  min-width: 0;
+}
+
+.ci-chart__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.ci-chart__box {
+  width: 100%;
+}
+
+.ci-chart__svg {
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.ci-chart__tick line {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.ci-chart__tick text {
+  fill: var(--ink-3);
+  font-size: 12px;
+}
+
+.ci-chart__label {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ci-chart__value {
+  fill: var(--ink-2);
+  font-size: 12.5px;
+}
+
+.ci-chart__whisker,
+.ci-chart__cap {
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ci-chart__arrow {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ci-chart__row--agent .ci-chart__arrow {
+  stroke: var(--agent);
+}
+
+.ci-chart__dot {
+  fill: var(--ink-2);
+  stroke: var(--sheet);
+  stroke-width: 2;
+}
+
+/* The agent is the system under test: it has the pink accent and a heavier label. */
+.ci-chart__row--agent .ci-chart__whisker,
+.ci-chart__row--agent .ci-chart__cap {
+  stroke: var(--agent);
+}
+
+.ci-chart__row--agent .ci-chart__dot {
+  fill: var(--agent);
+}
+
+.ci-chart__row--agent .ci-chart__label {
+  font-weight: 600;
+}
+
+.ci-chart__row--agent .ci-chart__value {
+  fill: var(--ink);
+}
+
+.ci-chart__n {
+  margin-top: var(--space-1);
+  color: var(--ink-3);
+  font-size: var(--step--1);
+}
+
+/* ---------- Tables ---------- */
+
+/* The run tables have many columns: less space between them. They scroll in their box on a small screen. */
+.run .data-table th,
+.run .data-table td {
+  padding-inline: var(--space-2);
+}
+
+.data-table tbody th {
+  color: var(--ink);
+  font-size: var(--step-0);
+  font-weight: 500;
+}
+
+.hyp-table__diff {
+  white-space: nowrap;
+}
+
+.hyp-table .badge {
+  white-space: normal;
+}
+
+/* ---------- Question drill-down ---------- */
+
+.drill__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
+  color: var(--ink-2);
+}
+
+.drill__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.drill__filter input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.drill__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: q;
+  border-top: 1px solid var(--ink);
+}
+
+.drill__item {
+  counter-increment: q;
+  border-bottom: 1px solid var(--rule);
+}
+
+.drill__item summary {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--space-2) 0;
+  padding: var(--space-4) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.drill__item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The question number, and a mark that turns when the row is open. */
+.drill__item summary::before {
+  content: "\25B8\00A0" counter(q);
+  grid-row: 1;
+  color: var(--ink-3);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.3em;
+}
+
+.drill__item details[open] > summary::before {
+  content: "\25BE\00A0" counter(q);
+}
+
+.drill__item summary:hover .drill__q {
+  color: var(--accent);
+}
+
+.drill__q {
+  grid-column: 2;
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.drill__statuses {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.drill__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.drill__status-name {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+.drill__item details[open] summary .drill__q {
+  font-weight: 500;
+}
+
+.drill__body {
+  padding: 0 0 var(--space-5) 2.25rem;
+  animation: row-open var(--dur-expand) var(--ease-out) both;
+}
+
+.drill__body > * + * {
+  margin-top: var(--space-3);
+}
+
+.drill__key {
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+  margin-right: var(--space-2);
+}
+
+.drill__gold {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+}
+
+.drill__id {
+  color: var(--ink-3);
+  font-size: var(--step--1);
+  overflow-wrap: anywhere;
+}
+
+.drill__system {
+  padding: var(--space-3) var(--space-4);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-s);
+}
+
+.drill__system--error {
+  border-left: 3px solid var(--contradicted);
+}
+
+.drill__system > * + * {
+  margin-top: var(--space-2);
+}
+
+.drill__system-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  font-weight: 600;
+  margin: 0;
+}
+
+.drill__answer {
+  font-family: var(--font-serif);
+  font-size: var(--step-1);
+}
+
+.drill__full-text {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  white-space: pre-line;
+}
+
+.drill__error-text {
+  overflow-wrap: anywhere;
+}
+
+.drill__claims {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drill__claims li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.drill__claim-text {
+  font-family: var(--font-serif);
+}
+
+@keyframes row-open {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

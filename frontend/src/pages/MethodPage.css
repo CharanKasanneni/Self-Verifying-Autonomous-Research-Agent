@@ -1,0 +1,111 @@
+/* Method page. The rules are in DESIGN.md: only the page head is on the field. All other content is on sheets. */
+
+.page.method > * {
+  max-width: 64rem;
+}
+
+.method > .sheet {
+  margin-top: var(--space-6);
+  max-width: 60rem;
+}
+
+.method .sheet h2 {
+  font-size: var(--step-3);
+}
+
+.method .sheet section + section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.method .sheet h2 + * {
+  margin-top: var(--space-3);
+}
+
+.method .sheet ol,
+.method .sheet ul {
+  margin-block: 0;
+  padding-left: 1.25rem;
+}
+
+.method .sheet li + li {
+  margin-top: var(--space-3);
+}
+
+.method .sheet p + p,
+.method .sheet p + ul,
+.method .sheet p + .table-scroll,
+.method .sheet .table-scroll + p {
+  margin-top: var(--space-4);
+}
+
+/* The step diagram: a vertical SVG that scales to the width of the sheet. At 375 px it scales to about 0.87,
+   so the text stays at 13 px or more. */
+.method .method-flow {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-block: var(--space-5);
+}
+
+.method-flow__node {
+  fill: var(--paper);
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+
+.method-flow__node--verify {
+  stroke: var(--agent);
+  stroke-width: 3;
+}
+
+.method-flow__link,
+.method-flow__loop {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}
+
+.method-flow__head {
+  fill: var(--ink-3);
+}
+
+.method-flow__label {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.method-flow__note {
+  fill: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+/* Tables: sans, with 1 px rules. A wide table scrolls in its own box. */
+.method .method-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+.method .method-table th,
+.method .method-table td {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.method .method-table th {
+  font-weight: 600;
+}
+
+.method .method-table td:first-child {
+  font-weight: 600;
+}
